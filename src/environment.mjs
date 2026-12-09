@@ -1,4 +1,4 @@
-import {rng} from './universe.mjs';
+import {rng} from './universe.mjs?v=021b';
 export const AXES=['radiation','energy','metallicity','chemistry'];
 export const LABELS=['Radiazioni','Energia','Metallicità','Chimica'];
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));

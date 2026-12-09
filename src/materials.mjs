@@ -1,5 +1,5 @@
-import {eligible,property,AXES} from './environment.mjs';
-import {rng} from './universe.mjs';
+import {eligible,property,AXES} from './environment.mjs?v=021b';
+import {rng} from './universe.mjs?v=021b';
 export const ELEMENTS=Object.freeze({
  H:{name:'Idrogeno',density:.09,hardness:0,conductivity:5,thermal:5,energy:65},
  He:{name:'Elio',density:.18,hardness:0,conductivity:2,thermal:10,energy:35},

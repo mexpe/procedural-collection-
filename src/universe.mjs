@@ -1,6 +1,6 @@
-import {environment} from './environment.mjs';
-import {populateMaterials} from './materials.mjs';
-import {geography} from './geography.mjs';
+import {environment} from './environment.mjs?v=021b';
+import {populateMaterials} from './materials.mjs?v=021b';
+import {geography} from './geography.mjs?v=021b';
 export const VERSION=3;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
 const pick=(r,a)=>a[Math.floor(r()*a.length)],clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
