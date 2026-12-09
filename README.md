@@ -10,3 +10,6 @@ Gioco basato sui dati, non simulatore astrofisico. Fisica e grafica sono strumen
 
 ## v0.2.1 Environmental Engine
 Quattro assi 0–100: radiazioni, energia, metallicità, chimica. Ogni livello eredita con variazione massima ±15. I minerali naturali devono essere compatibili con tutti gli antenati e il corpo ospite; un deposito incompatibile viene omesso. Durezza ed energia hanno intervalli espliciti per famiglia; purezza e stabilità intervalli comuni. Gas e materiali industriali hanno regole separate. I parametri fisici non influenzano più i minerali naturali. Versione universo 3: le coordinate precedenti possono generare contenuti diversi. Intervalli provvisori da bilanciare.
+
+### v0.2.1a
+Solo gli ambienti naturali possiedono i quattro assi. Strutture, relitti, anomalie e depositi non hanno un ambiente proprio; i materiali industriali non sono filtrati dalla compatibilità locale.

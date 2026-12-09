@@ -33,6 +33,6 @@ export function populateMaterials(s){
  const context={...(natural?parent.env:{radiation:10,energy:50,metallicity:50,chemistry:50}),hostId:parent.id,hostType:parent.type,formation:natural?'naturale':'industriale'};
  o.material=createMaterial(old.dna,context,kind,ancestors.slice(0,-1));if(!o.material)return false;if(natural)o.name=o.material.family;
  if(!natural)o.condition={integrity:parent.state?.integrity??100,contamination:Math.round((100-(parent.state?.integrity??100))*.4)};
- }o.children=o.children.filter(c=>visit(c,o,[...ancestors,o.env]));return true;}
+ }o.children=o.children.filter(c=>visit(c,o,o.env?[...ancestors,o.env]:ancestors));return true;}
  s.objects=s.objects.filter(o=>visit(o,null,[s.env]));return s;
 }
