@@ -8,3 +8,6 @@ test('gerarchia e gravità',()=>{let deposits=0;for(let x=0;x<100;x++){const s=s
 
 import {createMaterial,ELEMENTS} from '../src/materials.mjs';
 test('composizione e determinismo',()=>{for(const kind of ['mineral','gas','alloy','electronic','refined']){const c={radiation:80,temperature:300,gravity:1,dust:10};const m=createMaterial('test',c,kind);assert.deepEqual(m,createMaterial('test',c,kind));assert.equal(m.composition.reduce((a,v)=>a+v.percent,0),100);assert.ok(m.composition.every(v=>ELEMENTS[v.symbol]));assert.ok(m.density>0);if(kind==='gas')assert.equal(m.hardness,0);}});
+
+import {AXES,eligible,FAMILIES} from '../src/environment.mjs';
+test('ambiente e compatibilità gerarchica',()=>{let count=0;for(let x=0;x<300;x++){const s=sector('env',x,0,0);function visit(o,chain){for(const k of AXES){assert.ok(o.env[k]>=0&&o.env[k]<=100);assert.ok(Math.abs(o.env[k]-chain.at(-1)[k])<=15);}if(o.material?.kind==='mineral'){const f=FAMILIES.find(f=>f.name===o.material.family);assert.ok(eligible(chain.at(-1),chain.slice(0,-1)).includes(f));assert.ok(o.material.hardness>=f.hardness[0]&&o.material.hardness<=f.hardness[1]);count++;}o.children.forEach(c=>visit(c,[...chain,o.env]));}s.objects.forEach(o=>visit(o,[s.env]));}assert.ok(count>0);});

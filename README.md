@@ -7,3 +7,6 @@ v0.1.2: geografia deterministica aggiunta senza cambiare il seed di base (VERSIO
 
 ## v0.2.0 Material Engine
 Gioco basato sui dati, non simulatore astrofisico. Fisica e grafica sono strumenti di gameplay. Catalogo iniziale di elementi reali e immaginari, ricette di composizione, DNA strutturato, proprietà derivate e condizioni locali. Composizione della frazione utile (purezza separata); indici di gioco 0–100 e densità indicative, gas a condizioni di riferimento non simulate. Materiali artificiali con stato separato. Non ancora crafting, estrazione, prezzi o elementi fondamentali generati liberamente. Le identità dei settori restano invariate, i materiali vengono rigenerati.
+
+## v0.2.1 Environmental Engine
+Quattro assi 0–100: radiazioni, energia, metallicità, chimica. Ogni livello eredita con variazione massima ±15. I minerali naturali devono essere compatibili con tutti gli antenati e il corpo ospite; un deposito incompatibile viene omesso. Durezza ed energia hanno intervalli espliciti per famiglia; purezza e stabilità intervalli comuni. Gas e materiali industriali hanno regole separate. I parametri fisici non influenzano più i minerali naturali. Versione universo 3: le coordinate precedenti possono generare contenuti diversi. Intervalli provvisori da bilanciare.
