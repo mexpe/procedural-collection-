@@ -1,3 +1,4 @@
+import {populateMaterials} from './materials.mjs';
 import {geography} from './geography.mjs';
 export const VERSION=2;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
@@ -15,5 +16,5 @@ export function sector(seed,x,y,z){
  if(industry)add(null,'Stazione spaziale','Stazione industriale',{state:war?'danneggiata':'integra'});
  if(anomaly)add(null,'Anomalia energetica','Anomalia sconosciuta');
  if(war){for(let i=0,n=1+Math.floor(r()*3);i<n;i++){const originDNA=JSON.stringify([dna,'ship',i]),w=add(null,'Relitto','Relitto '+(i+1),{originDNA,state:{integrity:Math.floor(r()*25),cause:'guerra pregressa'}});for(const name of ['Corazza','Componenti','Stiva']){const m=mineral(JSON.stringify([originDNA,name]),{gravity:0,radiation:10,dust:0,hostId:w.id});m.family=name==='Corazza'?'Lega metallica':name==='Componenti'?'Materiale elettronico':'Materiale raffinato';add(w,'Materiale recuperabile',name,{material:m,quantity:Math.round(10+r()*1000)});}}}
- return geography({version:VERSION,dna,coordinates:[x,y,z],env,history:war?'Conflitto pregresso':industry?'Attività industriale':'Nessuna storia nota',objects});
+ return populateMaterials(geography({version:VERSION,dna,coordinates:[x,y,z],env,history:war?'Conflitto pregresso':industry?'Attività industriale':'Nessuna storia nota',objects}));
 }
