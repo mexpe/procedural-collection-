@@ -1,4 +1,4 @@
-import {distance} from './geography.mjs?v=022';
+import {distance} from './geography.mjs?v=030';
 export function mapView(sector,onSelect){
  const ns='http://www.w3.org/2000/svg',make=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
  const svg=make('svg',{viewBox:'0 0 360 340',width:'100%',role:'group','aria-label':'Mappa interattiva del settore'});svg.append(make('rect',{width:360,height:340,fill:'#080f1b',rx:8}));

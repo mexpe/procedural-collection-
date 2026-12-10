@@ -16,3 +16,6 @@ Solo gli ambienti naturali possiedono i quattro assi. Strutture, relitti, anomal
 
 ## v0.2.2
 Contesti storici deterministici con ID condiviso, età, indizi osservabili e oggetti raggruppati spazialmente. Cinque modelli iniziali; 12% di settori forzatamente vuoti, altri possono risultare vuoti. Le strutture non ereditano assi ambientali. La storia completa resta nei dati, non nell'interfaccia. Generazione dei contenuti modificata: coordinate già visitate possono cambiare.
+
+## v0.3.0 Entity Engine
+DNA estetico e funzionale separati, moduli con capacità nominale, integrità e materiali industriali, SVG deterministico. starterShip(id) genera capacità identiche indipendentemente dall'identità; anteprima comparativa nell'interfaccia. Nessuna simulazione operativa, inventario o equipaggiamento modificabile ancora. Materiali recuperabili preesistenti restano separati dai moduli e non costituiscono ancora un bilancio di massa.
