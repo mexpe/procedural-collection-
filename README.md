@@ -19,3 +19,6 @@ Contesti storici deterministici con ID condiviso, età, indizi osservabili e ogg
 
 ## v0.3.0 Entity Engine
 DNA estetico e funzionale separati, moduli con capacità nominale, integrità e materiali industriali, SVG deterministico. starterShip(id) genera capacità identiche indipendentemente dall'identità; anteprima comparativa nell'interfaccia. Nessuna simulazione operativa, inventario o equipaggiamento modificabile ancora. Materiali recuperabili preesistenti restano separati dai moduli e non costituiscono ancora un bilancio di massa.
+
+## v0.4.0 Navigation Engine
+Modalità navigazione separata dalla consultazione. Identità locale, partenza deterministica, carburante, crediti iniziali, scansione a 5 UA, salti adiacenti e viaggi locali istantanei. Costi provvisori: 5 per settore, 1 per UA con motore iniziale. Stato in memoria durante la sessione; solo identità conservata localmente. Nessun rifornimento, persistenza server, tempo di viaggio o garanzia di risorse vicine ancora.

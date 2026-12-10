@@ -1,0 +1,8 @@
+import {rng,sector} from './universe.mjs?v=040';
+import {starterShip} from './entities.mjs?v=040';
+import {distance} from './geography.mjs?v=040';
+export function startPilot(seed,id){const r=rng(JSON.stringify([seed,id,'spawn-v1'])),ship=starterShip(id);return {seed,id,ship,coordinates:Array.from({length:3},()=>Math.floor(r()*2001)-1000),position:[0,0,0],fuel:ship.stats.fuel,credits:1000,known:[]};}
+export function travelCost(p,coordinates,position=[0,0,0]){if(!Array.isArray(coordinates)||coordinates.length!==3||!coordinates.every(Number.isSafeInteger)||!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite))throw Error('Destinazione non valida');const d=distance(p.coordinates,coordinates),local=d?distance([0,0,0],position):distance(p.position,position);return Math.ceil((d*5+local)*10/p.ship.stats.engine*100)/100;}
+export function travel(p,coordinates,position=[0,0,0]){const cost=travelCost(p,coordinates,position);if(cost>p.fuel)throw Error('Carburante insufficiente');return {...p,coordinates:[...coordinates],position:[...position],fuel:Math.round((p.fuel-cost)*100)/100};}
+export function scanContacts(p){const s=sector(p.seed,...p.coordinates),contacts=[];function visit(o){if(o.position){const d=distance(p.position,o.position);if(d<=p.ship.stats.scanner/2)contacts.push({id:o.id,name:o.name,type:o.type,position:o.position,distance:d});}o.children.forEach(visit);}s.objects.forEach(visit);return contacts.sort((a,b)=>a.distance-b.distance);}
+export function scanPilot(p){const contacts=scanContacts(p);return {...p,known:[...new Set([...p.known,...contacts.map(o=>o.id)])]};}

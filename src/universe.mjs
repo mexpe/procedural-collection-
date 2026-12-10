@@ -1,8 +1,8 @@
-import {populateEntities} from './entities.mjs?v=030';
-import {generateHistory} from './history.mjs?v=030';
-import {environment} from './environment.mjs?v=030';
-import {populateMaterials} from './materials.mjs?v=030';
-import {geography} from './geography.mjs?v=030';
+import {populateEntities} from './entities.mjs?v=040';
+import {generateHistory} from './history.mjs?v=040';
+import {environment} from './environment.mjs?v=040';
+import {populateMaterials} from './materials.mjs?v=040';
+import {geography} from './geography.mjs?v=040';
 export const VERSION=3;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
 const pick=(r,a)=>a[Math.floor(r()*a.length)],clamp=n=>Math.max(0,Math.min(100,Math.round(n)));

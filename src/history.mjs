@@ -1,4 +1,4 @@
-import {rng} from './universe.mjs?v=030';
+import {rng} from './universe.mjs?v=040';
 export const CONTEXTS=[
  {kind:'conflitto',objects:[['Relitto','Relitto militare','Corazza perforata e tracce di impatto'],['Stazione spaziale','Avamposto danneggiato','Sezioni prive di alimentazione'],['Container','Container disperso','Sigilli danneggiati']]},
  {kind:'evacuazione',objects:[['Stazione spaziale','Stazione abbandonata','Sistemi ancora alimentati, nessun segnale vitale'],['Navicella','Navicella abbandonata','Portelli aperti'],['Sonda','Sonda di emergenza','Trasmissione interrotta']]},
