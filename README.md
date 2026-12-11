@@ -28,3 +28,6 @@ Mappa XY della navigazione con posizione reale della nave, contatti scansionati,
 
 ## v0.4.2
 Mappa stellare Canvas con proiezione 3D ruotabile, 125 settori centrati sul pilota, zoom, selezione alternativa e salti con costo reale. Distanza convenzionale 5 AL per passo; settori non classificati per non rivelare contenuti non scansionati. Generatore invariato. Arrivo ancora al centro del settore.
+
+## v0.4.3
+Campi ambientali 3D deterministici per i quattro assi, interpolazione smoothstep su reticoli di 12 e 4 settori (pesi 80/20). Nessun confine netto; ereditarietà naturale invariata. Versione universo 4: contenuti e identità precedenti possono cambiare. Distribuzione di stelle, vuoti e storia ancora indipendente a livello di settore; nessuna mappa ambientale remota. Valori locali visibili nella navigazione.

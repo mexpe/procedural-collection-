@@ -1,15 +1,15 @@
-import {populateEntities} from './entities.mjs?v=040';
-import {generateHistory} from './history.mjs?v=040';
-import {environment} from './environment.mjs?v=040';
-import {populateMaterials} from './materials.mjs?v=040';
-import {geography} from './geography.mjs?v=040';
-export const VERSION=3;
+import {populateEntities} from './entities.mjs?v=043';
+import {generateHistory} from './history.mjs?v=043';
+import {environment,regionalEnvironment} from './environment.mjs?v=043';
+import {populateMaterials} from './materials.mjs?v=043';
+import {geography} from './geography.mjs?v=043';
+export const VERSION=4;
 export function rng(key){let h=2166136261;for(const c of String(key))h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;};}
 const pick=(r,a)=>a[Math.floor(r()*a.length)],clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
 export function mineral(dna,env){const r=rng(dna);return {dna,family:pick(r,['Vexite','Ferrite','Silicite']),origin:{...env},purity:clamp(35+r()*50-env.dust*.2),hardness:clamp(30+r()*40+Math.min(100,env.gravity*10)*.3),energy:clamp(r()*30+env.radiation*.7),stability:clamp(95-r()*20-env.radiation*.5),hue:Math.round((r()*90+env.radiation*2)%360)};}
 export function sector(seed,x,y,z){
  if(![x,y,z].every(Number.isSafeInteger))throw Error('Coordinate intere richieste');
- const dna=JSON.stringify([VERSION,String(seed),x,y,z]),r=rng(dna),env=environment(dna),objects=[];
+ const dna=JSON.stringify([VERSION,String(seed),x,y,z]),r=rng(dna),env=regionalEnvironment(seed,x,y,z),objects=[];
  function add(parent,type,name,extra={}){const list=parent?parent.children:objects,id=JSON.stringify([parent?parent.id:dna,list.length]);const o={id,type,name,children:[],...(['Stella','Gigante gassoso','Pianeta roccioso','Cintura di asteroidi','Asteroide','Luna','Nebulosa','Cometa'].includes(type)?{env:environment(id,parent?.env??env)}:{}),...extra};list.push(o);return o;}
  function body(parent,type,name,radius,density){const mass=4/3*Math.PI*(radius*1000)**3*density,gravity=6.67430e-11*mass/(radius*1000)**2;return add(parent,type,name,{physics:{radius,mass,density,gravity}});}
  function deposit(host,i,gas=false){const context={...host.env,gravity:host.physics.gravity,hostId:host.id,dust:0};const m=mineral(JSON.stringify([host.id,'deposit',i]),context);if(gas){m.family=pick(r,['Idrogeno','Elio']);}add(host,gas?'Riserva di gas':'Giacimento',m.family,{material:m,quantity:Math.round(100+r()*100000),depth:gas?null:Math.round(r()*500)});}

@@ -1,4 +1,4 @@
-import {travelCost} from './navigation.mjs?v=040';
+import {travelCost} from './navigation.mjs?v=043';
 export function stellarMap(pilot,onTravel,onBack){
  const root=document.createElement('section'), make=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e;};
  const canvas=make('canvas');canvas.style.cssText='width:100%;height:360px;display:block;touch-action:none;background:#080f1b;border-radius:8px';canvas.setAttribute('aria-label','Mappa stellare 3D ruotabile');

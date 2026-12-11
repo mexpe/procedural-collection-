@@ -1,4 +1,4 @@
-import {rng} from './universe.mjs?v=040';
+import {rng} from './universe.mjs?v=043';
 export const AU=149597870.7;
 export const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 export function geography(s){

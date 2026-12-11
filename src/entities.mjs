@@ -1,5 +1,5 @@
-import {rng} from './universe.mjs?v=040';
-import {createMaterial} from './materials.mjs?v=040';
+import {rng} from './universe.mjs?v=043';
+import {createMaterial} from './materials.mjs?v=043';
 export const STARTER=Object.freeze({hull:100,shield:50,fuel:100,cargo:20,engine:10,mining:5,weapon:5,scanner:10});
 const layouts={
  'Navicella':['Scafo','Scudo','Serbatoio','Stiva','Propulsore','Estrattore','Armamento','Scanner'],
