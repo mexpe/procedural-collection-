@@ -25,3 +25,6 @@ Modalità navigazione separata dalla consultazione. Identità locale, partenza d
 
 ## v0.4.1
 Mappa XY della navigazione con posizione reale della nave, contatti scansionati, selezione sincronizzata e conferma del viaggio. Il simbolo della nave è leggermente rialzato rispetto alla posizione effettiva per non coprire il bersaglio. Viaggi ancora istantanei; nessuna modifica alle regole di consumo.
+
+## v0.4.2
+Mappa stellare Canvas con proiezione 3D ruotabile, 125 settori centrati sul pilota, zoom, selezione alternativa e salti con costo reale. Distanza convenzionale 5 AL per passo; settori non classificati per non rivelare contenuti non scansionati. Generatore invariato. Arrivo ancora al centro del settore.

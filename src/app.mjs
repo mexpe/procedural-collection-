@@ -1,3 +1,4 @@
+import {stellarMap} from './stellar-map.mjs?v=042';
 import {pilotMap} from './pilot-map.mjs?v=041';
 import {startPilot,travel,travelCost,scanContacts,scanPilot} from './navigation.mjs?v=040';
 import {starterShip,entitySVG} from './entities.mjs?v=040';
@@ -27,6 +28,7 @@ function renderPilot(message=''){
  const out=$('out');out.replaceChildren(el('h2','Navigazione'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Posizione UA '+pilot.position.map(v=>v.toFixed(2)).join(' / ')),el('p','Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel+' · Crediti '+pilot.credits));
  if(message)out.append(el('p',message));
  const button=(name,fn)=>{const b=el('button',name);b.type='button';b.onclick=fn;out.append(b);return b;};
+ button('Mappa stellare 3D',()=>renderStellar());
  const contacts=scanContacts(pilot).filter(c=>pilot.known.includes(c.id));
  if(!contacts.some(c=>c.id===selectedContact))selectedContact=null;
  const select=id=>{selectedContact=id;renderPilot();};
@@ -42,3 +44,5 @@ function renderPilot(message=''){
  button('Torna alla consultazione',()=>{pilotMode=false;scan();});
 }
 $('pilot').onclick=()=>{if(!pilot)pilot=startPilot($('seed').value,pilotId());pilotMode=true;renderPilot();};
+
+function renderStellar(message=''){const out=$('out');out.replaceChildren(el('h2','Navigazione stellare'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel));if(message)out.append(el('p',message));out.append(stellarMap(pilot,target=>{try{pilot=travel(pilot,target);selectedContact=null;renderStellar('Salto completato');}catch(e){renderStellar(e.message);}},()=>renderPilot()));}
