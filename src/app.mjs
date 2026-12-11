@@ -1,3 +1,4 @@
+import {pilotMap} from './pilot-map.mjs?v=041';
 import {startPilot,travel,travelCost,scanContacts,scanPilot} from './navigation.mjs?v=040';
 import {starterShip,entitySVG} from './entities.mjs?v=040';
 import {AXES,LABELS,eligible} from './environment.mjs?v=040';
@@ -21,5 +22,23 @@ function scan(){try{current=sector($('seed').value,...['x','y','z'].map(k=>Numbe
 $('nav').addEventListener('submit',e=>{e.preventDefault();scan();});$('next').addEventListener('click',()=>{for(const k of ['x','y','z'])$(k).value=Math.floor(Math.random()*2001)-1000;scan();});scan();
 let pilot=null, pilotMode=false;
 const pilotId=()=>{try{let id=localStorage.getItem('pc-pilot-id');if(!id){id=crypto.randomUUID();localStorage.setItem('pc-pilot-id',id);}return id;}catch{return String(Math.random());}};
-function renderPilot(message=''){const out=$('out');out.replaceChildren(el('h2','Navigazione'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Posizione UA '+pilot.position.map(v=>v.toFixed(2)).join(' / ')),el('p','Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel+' · Crediti '+pilot.credits));const art=el('div');art.innerHTML=entitySVG(pilot.ship);out.append(art);if(message)out.append(el('p',message));const button=(name,fn)=>{const b=el('button',name);b.onclick=fn;out.append(b);return b;};button('Scansiona spazio locale',()=>{pilot=scanPilot(pilot);renderPilot('Scansione completata');});out.append(el('h3','Contatti rilevati'));const contacts=scanContacts(pilot).filter(c=>pilot.known.includes(c.id));if(!contacts.length)out.append(el('p','Nessun contatto rilevato.'));for(const c of contacts){const cost=travelCost(pilot,pilot.coordinates,c.position);button(c.name+' · '+c.distance.toFixed(2)+' UA · '+cost+' carburante',()=>{try{pilot=travel(pilot,pilot.coordinates,c.position);renderPilot('Arrivato: '+c.name);}catch(e){renderPilot(e.message);}});}out.append(el('h3','Salto verso settore adiacente'));for(let i=0;i<3;i++)for(const d of [-1,1]){const target=pilot.coordinates.map((v,j)=>v+(j===i?d:0));button(['X','Y','Z'][i]+(d>0?'+':'−')+' · '+travelCost(pilot,target)+' carburante',()=>{try{pilot=travel(pilot,target);renderPilot('Salto completato');}catch(e){renderPilot(e.message);}});}button('Torna alla consultazione',()=>{pilotMode=false;scan();});}
+let selectedContact=null;
+function renderPilot(message=''){
+ const out=$('out');out.replaceChildren(el('h2','Navigazione'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Posizione UA '+pilot.position.map(v=>v.toFixed(2)).join(' / ')),el('p','Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel+' · Crediti '+pilot.credits));
+ if(message)out.append(el('p',message));
+ const button=(name,fn)=>{const b=el('button',name);b.type='button';b.onclick=fn;out.append(b);return b;};
+ const contacts=scanContacts(pilot).filter(c=>pilot.known.includes(c.id));
+ if(!contacts.some(c=>c.id===selectedContact))selectedContact=null;
+ const select=id=>{selectedContact=id;renderPilot();};
+ out.append(pilotMap(pilot,contacts,selectedContact,select),el('small','Proiezione XY · simboli non in scala · seleziona un contatto.'));
+ button('Scansiona spazio locale',()=>{pilot=scanPilot(pilot);renderPilot('Scansione completata');});
+ out.append(el('h3','Contatti rilevati'));
+ if(!contacts.length)out.append(el('p','Nessun contatto rilevato.'));
+ for(const c of contacts){const b=button(c.name+' · '+c.distance.toFixed(2)+' UA',()=>select(c.id));b.setAttribute('aria-pressed',String(c.id===selectedContact));}
+ const target=contacts.find(c=>c.id===selectedContact);
+ if(target){const cost=travelCost(pilot,pilot.coordinates,target.position);out.append(el('h3','Destinazione: '+target.name),el('p','Consumo previsto: '+cost+' carburante'));const b=button(cost===0?'Destinazione raggiunta':'Raggiungi destinazione',()=>{try{pilot=travel(pilot,pilot.coordinates,target.position);renderPilot('Arrivato: '+target.name);}catch(e){renderPilot(e.message);}});b.disabled=cost===0||cost>pilot.fuel;if(cost>pilot.fuel)out.append(el('p','Carburante insufficiente'));}
+ out.append(el('h3','Salto verso settore adiacente'));for(let i=0;i<3;i++)for(const d of [-1,1]){const target=pilot.coordinates.map((v,j)=>v+(j===i?d:0));button(['X','Y','Z'][i]+(d>0?'+':'−')+' · '+travelCost(pilot,target)+' carburante',()=>{try{pilot=travel(pilot,target);selectedContact=null;renderPilot('Salto completato');}catch(e){renderPilot(e.message);}});}
+ const details=el('details'),art=el('div');art.innerHTML=entitySVG(pilot.ship);details.append(el('summary','Visualizza navicella'),art);out.append(details);
+ button('Torna alla consultazione',()=>{pilotMode=false;scan();});
+}
 $('pilot').onclick=()=>{if(!pilot)pilot=startPilot($('seed').value,pilotId());pilotMode=true;renderPilot();};

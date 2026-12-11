@@ -22,3 +22,6 @@ DNA estetico e funzionale separati, moduli con capacità nominale, integrità e 
 
 ## v0.4.0 Navigation Engine
 Modalità navigazione separata dalla consultazione. Identità locale, partenza deterministica, carburante, crediti iniziali, scansione a 5 UA, salti adiacenti e viaggi locali istantanei. Costi provvisori: 5 per settore, 1 per UA con motore iniziale. Stato in memoria durante la sessione; solo identità conservata localmente. Nessun rifornimento, persistenza server, tempo di viaggio o garanzia di risorse vicine ancora.
+
+## v0.4.1
+Mappa XY della navigazione con posizione reale della nave, contatti scansionati, selezione sincronizzata e conferma del viaggio. Il simbolo della nave è leggermente rialzato rispetto alla posizione effettiva per non coprire il bersaglio. Viaggi ancora istantanei; nessuna modifica alle regole di consumo.
