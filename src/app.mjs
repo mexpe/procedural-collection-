@@ -1,4 +1,4 @@
-import {stellarMap} from './stellar-map.mjs?v=043';
+import {stellarMap} from './stellar-map.mjs?v=044';
 import {pilotMap} from './pilot-map.mjs?v=043';
 import {startPilot,travel,travelCost,scanContacts,scanPilot} from './navigation.mjs?v=043';
 import {starterShip,entitySVG} from './entities.mjs?v=043';
@@ -46,4 +46,5 @@ function renderPilot(message=''){
 }
 $('pilot').onclick=()=>{if(!pilot)pilot=startPilot($('seed').value,pilotId());pilotMode=true;renderPilot();};
 
-function renderStellar(message=''){const out=$('out');out.replaceChildren(el('h2','Navigazione stellare'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel));if(message)out.append(el('p',message));out.append(stellarMap(pilot,target=>{try{pilot=travel(pilot,target);selectedContact=null;renderStellar('Salto completato');}catch(e){renderStellar(e.message);}},()=>renderPilot()));}
+const stellarView={layer:'neutral'};
+function renderStellar(message=''){const out=$('out');out.replaceChildren(el('h2','Navigazione stellare'),el('p','Settore '+pilot.coordinates.join(' / ')+' · Carburante '+pilot.fuel+' / '+pilot.ship.stats.fuel));if(message)out.append(el('p',message));out.append(stellarMap(pilot,target=>{try{pilot=travel(pilot,target);selectedContact=null;renderStellar('Salto completato');}catch(e){renderStellar(e.message);}},()=>renderPilot(),stellarView));}

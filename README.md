@@ -31,3 +31,6 @@ Mappa stellare Canvas con proiezione 3D ruotabile, 125 settori centrati sul pilo
 
 ## v0.4.3
 Campi ambientali 3D deterministici per i quattro assi, interpolazione smoothstep su reticoli di 12 e 4 settori (pesi 80/20). Nessun confine netto; ereditarietà naturale invariata. Versione universo 4: contenuti e identità precedenti possono cambiare. Distribuzione di stelle, vuoti e storia ancora indipendente a livello di settore; nessuna mappa ambientale remota. Valori locali visibili nella navigazione.
+
+## v0.4.4
+Filtri ambientali della mappa stellare: neutro, radiazioni, energia, metallicità, chimica. Valori reali del campo regionale calcolati una volta per settore visibile, legenda 0–100, valori e famiglie compatibili del settore selezionato. Il filtro resta attivo dopo i salti. Informazioni ambientali previste disponibili per tutti i 125 settori per il prototipo; non rivelano oggetti o giacimenti e non dipendono ancora dalla capacità dello scanner. Generatore versione 4 invariato.
